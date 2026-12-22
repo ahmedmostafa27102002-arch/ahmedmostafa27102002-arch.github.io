@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Mostafa — Software Engineer (ERP &amp; FinTech Systems)</title>
+  <meta name="description" content="Portfolio of Ahmed Mostafa — Software Engineer building full-stack ERP, financial feasibility engines, and Android POS applications with TypeScript, Node.js, PostgreSQL, React, and Kotlin." />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #10161e;
+      --surface-alt: #151d27;
+      --ink: #edf2f7;
+      --ink-secondary: #9fb0c2;
+      --ink-muted: #6e8196;
+      --line: #1f2b38;
+      --line-strong: #2d3e50;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-tint: rgba(16, 185, 129, 0.11);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --font-display: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --max-w: 1120px;
+      --radius: 6px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-alt: #eef1ec;
+      --ink: #0f1720;
+      --ink-secondary: #3b4a5a;
+      --ink-muted: #5c6d7e;
+      --line: #d8dfd8;
+      --line-strong: #b9c4ba;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-tint: rgba(5, 150, 105, 0.09);
+      --accent-border: rgba(5, 150, 105, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(128, 145, 165, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 145, 165, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a, button {
+      color: inherit;
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      inset-inline-start: 16px;
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+
+    /* Top Ledger Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-tint);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    /* Hero Asymmetric Grid */
+    .hero {
+      padding-block: 64px 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    html[dir="rtl"] .hero-title {
+      font-family: var(--font-body);
+      letter-spacing: 0;
+      line-height: 1.28;
+    }
+
+    .hero-lead {
+      color: var(--ink-secondary);
+      font-size: 1.06rem;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #03150e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    /* Ledger Specification Panel (Visual Anchor) */
+    .spec-ledger {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .spec-ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .spec-status {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .spec-rows {
+      list-style: none;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spec-val {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Section Headers */
+    .section {
+      padding-block: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    }
+
+    html[dir="rtl"] .section-title {
+      font-family: var(--font-body);
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Project Spec Cards */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      transition: border-color 0.18s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border-inline-end: 1px solid var(--line);
+      padding-inline-end: 20px;
+    }
+
+    .sys-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .sys-domain {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .license-pill {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-secondary);
+      background: var(--surface-alt);
+    }
+
+    .project-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    html[dir="rtl"] .project-body h3 {
+      font-family: var(--font-body);
+    }
+
+    .project-desc {
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .highlights li {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+    }
+
+    /* Stack Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .matrix-cell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .matrix-cell h3 {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .matrix-cell p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-copy-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      min-height: 1.2em;
+      margin-top: 6px;
+    }
+
+    .site-footer {
+      padding-block: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .project-meta {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--line);
+        padding-inline-end: 0;
+        padding-bottom: 14px;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Ahmed Mostafa Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AHMED MOSTAFA // SYSTEMS</span>
+      </a>
+
+      <div class="nav-group">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+            <li><a href="#architecture" data-i18n="navStack">Architecture</a></li>
+            <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="controls">
+          <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch language">عربي</button>
+          <button type="button" class="ctrl-btn" id="theme-toggle" aria-label="Toggle color theme">LIGHT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="eyebrow">Software Engineer · ERP &amp; FinTech</span>
+          <h1 class="hero-title" data-i18n="heroTitle">Building production-grade ERP, financial modeling, and POS software.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Full-stack &amp; Android developer focused on multi-tenant backend architecture, double-entry accounting, Egypt ETA / Saudi ZATCA e-invoicing, and Arabic-first financial tools.
+          </p>
+          <div class="cta-row">
+            <a href="#projects" class="btn btn-primary" data-i18n="ctaPrimary">View Deployed Systems</a>
+            <a href="https://github.com/ahmedmostafa27102002-arch" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/ahmed-mostafa-007384241" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <aside class="spec-ledger" aria-label="Engineering Profile Ledger">
+          <div class="spec-ledger-head">
+            <span data-i18n="ledgerTitle">ENGINEER_SPEC // 2026</span>
+            <span class="spec-status" data-i18n="ledgerStatus">● OPEN TO ROLES</span>
+          </div>
+          <ul class="spec-rows">
+            <li class="spec-row">
+              <span class="spec-key" data-i18n="kName">Engineer</span>
+              <span class="spec-val" data-i18n="vName">Ahmed Mostafa</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key" data-i18n="kFocus">Domains</span>
+              <span class="spec-val" data-i18n="vFocus">Cloud ERP, Financial Modeling, POS</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key" data-i18n="kBackend">Backend</span>
+              <span class="spec-val">Node.js · TypeScript · PostgreSQL (RLS)</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key" data-i18n="kClient">Client &amp; Mobile</span>
+              <span class="spec-val">React 19 · Tailwind v4 · Kotlin (Android)</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key" data-i18n="kCompliance">Standards</span>
+              <span class="spec-val" data-i18n="vCompliance">Egypt ETA v1.0 &amp; Saudi ZATCA Phase 2</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">01 // PRODUCTION_SYSTEMS</span>
+            <h2 class="section-title" data-i18n="projectsTitle">Featured Open-Source Projects</h2>
+          </div>
+          <span class="section-sub" data-i18n="projectsSub">3 Live Deployments · MIT Licensed</span>
+        </div>
+
+        <div class="projects-stack">
+          <!-- SYS-01: Nuzum ERP -->
+          <article class="project-card">
+            <div class="project-meta">
+              <div>
+                <div class="sys-code">SYS-01 // FULL-STACK ERP</div>
+                <div class="sys-domain" data-i18n="p1Domain">Multi-Company Accounting &amp; Operations</div>
+              </div>
+              <span class="license-pill">MIT License · v4.0</span>
+            </div>
+            <div class="project-body">
+              <h3 data-i18n="p1Title">Nuzum Open-Source ERP</h3>
+              <p class="project-desc" data-i18n="p1Desc">
+                End-to-end Arabic RTL enterprise resource planning platform covering double-entry General Ledger, multi-warehouse Inventory/WMS, Offline-First PWA Point of Sale, HR &amp; Payroll, Manufacturing (BOM), and compliant Egypt ETA &amp; Saudi ZATCA Phase 2 e-invoicing with strict PostgreSQL Row-Level Security tenant isolation.
+              </p>
+              <ul class="highlights" aria-label="Technologies used">
+                <li>Node.js 20+</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL 16 RLS</li>
+                <li>Offline-First PWA</li>
+                <li>ETA &amp; ZATCA Phase 2</li>
+                <li>Docker &amp; K8s</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://nuzum-cloud-erp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="liveDemo">Live Demo ↗</a>
+                <a href="https://github.com/ahmedmostafa27102002-arch/nuzum-open-source-erp" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="sourceCode">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYS-02: Jadwa -->
+          <article class="project-card">
+            <div class="project-meta">
+              <div>
+                <div class="sys-code">SYS-02 // FINTECH ENGINE</div>
+                <div class="sys-domain" data-i18n="p2Domain">Feasibility &amp; Financial Modeling</div>
+              </div>
+              <span class="license-pill">MIT License · v1.0</span>
+            </div>
+            <div class="project-body">
+              <h3 data-i18n="p2Title">Jadwa Feasibility Engine</h3>
+              <p class="project-desc" data-i18n="p2Desc">
+                Interactive financial modeling tool generating 5-year pro forma statements (Income Statement, Cash Flow, balanced Balance Sheet), declining-balance loan schedules, break-even, Payback Period, IRR, and NPV — featuring a real-time What-If simulator, multi-currency support, side-by-side study comparison, Egyptian market templates, and one-click RTL Word (.docx), Excel (.xlsx), and PDF exports.
+              </p>
+              <ul class="highlights" aria-label="Technologies used">
+                <li>React 19</li>
+                <li>TypeScript</li>
+                <li>Vite</li>
+                <li>Tailwind CSS v4</li>
+                <li>DOCX &amp; XLSX Generation</li>
+                <li>IRR / NPV Engine</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://jadwa-feasibility-engine.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="liveDemo">Live Demo ↗</a>
+                <a href="https://github.com/ahmedmostafa27102002-arch/jadwa-feasibility-engine" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="sourceCode">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYS-03: Cashier Plus -->
+          <article class="project-card">
+            <div class="project-meta">
+              <div>
+                <div class="sys-code">SYS-03 // ANDROID &amp; WEB POS</div>
+                <div class="sys-domain" data-i18n="p3Domain">Smart Receipt &amp; Budget Distribution</div>
+              </div>
+              <span class="license-pill">MIT License · CI Verified</span>
+            </div>
+            <div class="project-body">
+              <h3 data-i18n="p3Title">Cashier Plus</h3>
+              <p class="project-desc" data-i18n="p3Desc">
+                Native Kotlin Android application and interactive web app for automatic and manual receipt generation. Distributes target totals across unit-aware items (kg, liter, count), supports item locking with instant rebalancing, configurable VAT rates, local item catalog persistence, RTL dark mode, and automated JUnit 4 + APK build pipelines.
+              </p>
+              <ul class="highlights" aria-label="Technologies used">
+                <li>Kotlin</li>
+                <li>Android Material 3</li>
+                <li>ViewModel &amp; ViewBinding</li>
+                <li>JUnit 4</li>
+                <li>GitHub Actions CI</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://cashier-plus-psi.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="liveDemo">Live Demo ↗</a>
+                <a href="https://github.com/ahmedmostafa27102002-arch/CashierPlus" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="sourceCode">Source Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">02 // TECHNICAL_CAPABILITIES</span>
+            <h2 class="section-title" data-i18n="archTitle">Engineering Stack &amp; Focus</h2>
+          </div>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="matrix-cell">
+            <h3 data-i18n="m1Title">Backend &amp; Data Isolation</h3>
+            <p data-i18n="m1Desc">Node.js, Express, TypeScript, SQL migrations, PostgreSQL Row-Level Security (multi-tenant isolation), RBAC, CSRF &amp; httpOnly refresh token rotation.</p>
+          </div>
+          <div class="matrix-cell">
+            <h3 data-i18n="m2Title">Financial &amp; Tax Engines</h3>
+            <p data-i18n="m2Desc">Double-entry accounting ledgers, IRR/NPV &amp; loan amortization modeling, Egypt ETA v1.0 &amp; Saudi ZATCA Phase 2 e-invoicing workflows, AES-256-GCM credential security.</p>
+          </div>
+          <div class="matrix-cell">
+            <h3 data-i18n="m3Title">Frontend &amp; Native Android</h3>
+            <p data-i18n="m3Desc">React 19, TypeScript, Tailwind CSS v4, Offline-First PWAs, programmatic RTL Word/Excel report generation, and Kotlin Android apps with Material 3.</p>
+          </div>
+          <div class="matrix-cell">
+            <h3 data-i18n="m4Title">Delivery &amp; Quality</h3>
+            <p data-i18n="m4Desc">Docker &amp; Docker Compose, Nginx, GitHub Actions CI pipelines, automated unit/integration testing, and cloud deployments on Vercel &amp; Render.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="section-index">03 // DIRECT_CONTACT</span>
+            <h2 class="section-title" data-i18n="contactTitle">Let's build reliable business software.</h2>
+            <p class="project-desc" style="margin-top:8px; margin-bottom:0;" data-i18n="contactDesc">
+              Available for software engineering roles, backend/full-stack opportunities, and ERP/FinTech collaborations.
+            </p>
+            <div class="contact-copy-status" id="copy-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="cta-row">
+            <a href="mailto:ahmedmostafa27102002@gmail.com" class="btn btn-primary">ahmedmostafa27102002@gmail.com</a>
+            <button type="button" class="btn btn-outline" id="copy-email-btn" data-i18n="copyEmail">Copy Email</button>
+            <a href="https://www.linkedin.com/in/ahmed-mostafa-007384241" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">© 2026 Ahmed Mostafa. Open-source portfolio under MIT License.</span>
+      <span>github.com/ahmedmostafa27102002-arch</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const dict = {
+        en: {
+          skip: 'Skip to main content',
+          navProjects: 'Projects',
+          navStack: 'Architecture',
+          navContact: 'Contact',
+          eyebrow: 'Software Engineer · ERP & FinTech',
+          heroTitle: 'Building production-grade ERP, financial modeling, and POS software.',
+          heroLead: 'Full-stack & Android developer focused on multi-tenant backend architecture, double-entry accounting, Egypt ETA / Saudi ZATCA e-invoicing, and Arabic-first financial tools.',
+          ctaPrimary: 'View Deployed Systems',
+          ledgerTitle: 'ENGINEER_SPEC // 2026',
+          ledgerStatus: '● OPEN TO ROLES',
+          kName: 'Engineer',
+          vName: 'Ahmed Mostafa',
+          kFocus: 'Domains',
+          vFocus: 'Cloud ERP, Financial Modeling, POS',
+          kBackend: 'Backend',
+          kClient: 'Client & Mobile',
+          kCompliance: 'Standards',
+          vCompliance: 'Egypt ETA v1.0 & Saudi ZATCA Phase 2',
+          projectsTitle: 'Featured Open-Source Projects',
+          projectsSub: '3 Live Deployments · MIT Licensed',
+          p1Domain: 'Multi-Company Accounting & Operations',
+          p1Title: 'Nuzum Open-Source ERP',
+          p1Desc: 'End-to-end Arabic RTL enterprise resource planning platform covering double-entry General Ledger, multi-warehouse Inventory/WMS, Offline-First PWA Point of Sale, HR & Payroll, Manufacturing (BOM), and compliant Egypt ETA & Saudi ZATCA Phase 2 e-invoicing with strict PostgreSQL Row-Level Security tenant isolation.',
+          p2Domain: 'Feasibility & Financial Modeling',
+          p2Title: 'Jadwa Feasibility Engine',
+          p2Desc: 'Interactive financial modeling tool generating 5-year pro forma statements (Income Statement, Cash Flow, balanced Balance Sheet), declining-balance loan schedules, break-even, Payback Period, IRR, and NPV — featuring a real-time What-If simulator, multi-currency support, side-by-side study comparison, Egyptian market templates, and one-click RTL Word (.docx), Excel (.xlsx), and PDF exports.',
+          p3Domain: 'Smart Receipt & Budget Distribution',
+          p3Title: 'Cashier Plus',
+          p3Desc: 'Native Kotlin Android application and interactive web app for automatic and manual receipt generation. Distributes target totals across unit-aware items (kg, liter, count), supports item locking with instant rebalancing, configurable VAT rates, local item catalog persistence, RTL dark mode, and automated JUnit 4 + APK build pipelines.',
+          liveDemo: 'Live Demo ↗',
+          sourceCode: 'Source Code',
+          archTitle: 'Engineering Stack & Focus',
+          m1Title: 'Backend & Data Isolation',
+          m1Desc: 'Node.js, Express, TypeScript, SQL migrations, PostgreSQL Row-Level Security (multi-tenant isolation), RBAC, CSRF & httpOnly refresh token rotation.',
+          m2Title: 'Financial & Tax Engines',
+          m2Desc: 'Double-entry accounting ledgers, IRR/NPV & loan amortization modeling, Egypt ETA v1.0 & Saudi ZATCA Phase 2 e-invoicing workflows, AES-256-GCM credential security.',
+          m3Title: 'Frontend & Native Android',
+          m3Desc: 'React 19, TypeScript, Tailwind CSS v4, Offline-First PWAs, programmatic RTL Word/Excel report generation, and Kotlin Android apps with Material 3.',
+          m4Title: 'Delivery & Quality',
+          m4Desc: 'Docker & Docker Compose, Nginx, GitHub Actions CI pipelines, automated unit/integration testing, and cloud deployments on Vercel & Render.',
+          contactTitle: "Let's build reliable business software.",
+          contactDesc: 'Available for software engineering roles, backend/full-stack opportunities, and ERP/FinTech collaborations.',
+          copyEmail: 'Copy Email',
+          copiedMsg: '✓ Email copied to clipboard',
+          footerCopy: '© 2026 Ahmed Mostafa. Open-source portfolio under MIT License.'
+        },
+        ar: {
+          skip: 'انتقل إلى المحتوى الرئيسي',
+          navProjects: 'المشاريع',
+          navStack: 'البنية التقنية',
+          navContact: 'تواصل',
+          eyebrow: 'مهندس برمجيات · أنظمة ERP والتقنية المالية',
+          heroTitle: 'بناء أنظمة ERP ونمذجة مالية ونقاط بيع جاهزة للإنتاج.',
+          heroLead: 'مطور Full-Stack وأندرويد متخصص في هندسة الخوادم متعددة الشركات، المحاسبة المالية المزدوجة، الفاتورة الإلكترونية المصرية (ETA) والسعودية (ZATCA)، وأدوات التحليل المالي العربية.',
+          ctaPrimary: 'استعرض الأنظمة المنشورة',
+          ledgerTitle: 'بطاقة_المهندس // 2026',
+          ledgerStatus: '● متاح للفرص الوظيفية',
+          kName: 'المهندس',
+          vName: 'أحمد مصطفى',
+          kFocus: 'التخصص',
+          vFocus: 'أنظمة ERP، دراسات الجدوى، نقاط البيع',
+          kBackend: 'الخلفية',
+          kClient: 'الواجهات والموبايل',
+          kCompliance: 'المعايير',
+          vCompliance: 'الفاتورة المصرية ETA والسعودية ZATCA',
+          projectsTitle: 'أبرز المشاريع مفتوحة المصدر',
+          projectsSub: '3 أنظمة منشورة · رخصة MIT',
+          p1Domain: 'محاسبة وإدارة شركات متعددة',
+          p1Title: 'نُظُم ERP مفتوح المصدر (Nuzum ERP)',
+          p1Desc: 'نظام تخطيط موارد مؤسسات عربي متكامل يشمل المحاسبة العامة (القيود المزدوجة والقوائم المالية)، إدارة المخازن، نقاط بيع تعمل دون اتصال (Offline-First PWA)، الموارد البشرية والرواتب، التصنيع، والتكامل مع الفاتورة الإلكترونية المصرية والسعودية مع عزل كامل لبيانات الشركات عبر PostgreSQL RLS.',
+          p2Domain: 'دراسات الجدوى والنمذجة المالية',
+          p2Title: 'محرك جدوى المالي (Jadwa Feasibility Engine)',
+          p2Desc: 'أداة تفاعلية لإعداد الجداول المالية لدراسات الجدوى (قائمة الدخل، التدفقات النقدية، والميزانية المتوازنة لـ 5 سنوات)، جدول خدمة القرض، نقطة التعادل، فترة الاسترداد، ومؤشرات IRR و NPV — مع محاكي سيناريوهات فوري، تعدد العملات، مقارنة الدراسات، قوالب جاهزة للسوق المصري، وتصدير مباشر إلى Word و Excel و PDF.',
+          p3Domain: 'إصدار الفواتير وتوزيع الميزانية الذكي',
+          p3Title: 'كاشير بلس (Cashier Plus)',
+          p3Desc: 'تطبيق أندرويد أصلي بلغة Kotlin مع نسخة ويب تفاعلية لإنشاء الفواتير تلقائياً أو يدوياً، يدعم توزيع المبلغ المستهدف على الأصناف حسب الوحدة، قفل الأصناف وإعادة الموازنة اللحظية، تخصيص الضريبة، كتالوج محلي، واختبارات آلية عبر JUnit 4 و GitHub Actions.',
+          liveDemo: 'معاينة حية ↗',
+          sourceCode: 'الكود المصدري',
+          archTitle: 'البنية التقنية ومجالات التركيز',
+          m1Title: 'هندسة الخوادم وعزل البيانات',
+          m1Desc: 'Node.js و Express و TypeScript، هجرات SQL، عزل الشركات عبر PostgreSQL Row-Level Security، صلاحيات RBAC، وحماية الجلسات وتدوير التوكنات.',
+          m2Title: 'المحركات المالية والضريبية',
+          m2Desc: 'دفاتر الأستاذ والقيود المزدوجة، حسابات IRR/NPV وجداول القروض، تكامل الفاتورة الإلكترونية ETA و ZATCA Phase 2، وتشفير البيانات الضريبية AES-256-GCM.',
+          m3Title: 'الواجهات وتطبيقات أندرويد',
+          m3Desc: 'React 19 و TypeScript و Tailwind CSS v4، تطبيقات PWA تعمل دون اتصال، توليد تقارير Word و Excel عربية برمجياً، وتطبيقات Kotlin بمعمارية Material 3.',
+          m4Title: 'النشر وجودة الكود',
+          m4Desc: 'حاويات Docker و Docker Compose، خوادم Nginx، خطوط بناء واختبار GitHub Actions CI، والنشر السحابي على Vercel و Render.',
+          contactTitle: 'لنتعاون في بناء برمجيات أعمال موثوقة.',
+          contactDesc: 'متاح لفرص العمل كمهندس برمجيات (Backend / Full-Stack) ومشاريع أنظمة الـ ERP والتقنية المالية.',
+          copyEmail: 'نسخ البريد',
+          copiedMsg: '✓ تم نسخ البريد الإلكتروني',
+          footerCopy: '© 2026 أحمد مصطفى. موقع مفتوح المصدر برخصة MIT.'
+        }
+      };
+
+      const htmlEl = document.documentElement;
+      const langBtn = document.getElementById('lang-toggle');
+      const themeBtn = document.getElementById('theme-toggle');
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyStatus = document.getElementById('copy-status');
+
+      let currentLang = localStorage.getItem('am_lang') || 'en';
+      let currentTheme = localStorage.getItem('am_theme') || 'dark';
+
+      function applyLang(lang) {
+        currentLang = lang === 'ar' ? 'ar' : 'en';
+        htmlEl.lang = currentLang;
+        htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        const strings = dict[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (strings[key]) {
+            el.textContent = strings[key];
+          }
+        });
+        langBtn.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+        copyStatus.textContent = '';
+        localStorage.setItem('am_lang', currentLang);
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme === 'light' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', currentTheme);
+        themeBtn.textContent = currentTheme === 'light' ? 'DARK' : 'LIGHT';
+        localStorage.setItem('am_theme', currentTheme);
+      }
+
+      langBtn.addEventListener('click', function () {
+        applyLang(currentLang === 'en' ? 'ar' : 'en');
+      });
+
+      themeBtn.addEventListener('click', function () {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const email = 'ahmedmostafa27102002@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            copyStatus.textContent = dict[currentLang].copiedMsg;
+          });
+        } else {
+          copyStatus.textContent = email;
+        }
+      });
+
+      applyTheme(currentTheme);
+      applyLang(currentLang);
+    })();
+  </script>
+</body>
+</html>
